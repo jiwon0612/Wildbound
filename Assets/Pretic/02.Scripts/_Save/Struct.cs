@@ -9,7 +9,7 @@ public struct NodeInterface
     // 지형 Enum도 만들어야하나...
 
     // 누가 이 칸에 있는지 (장애물이 있을 수도 있음)
-    public GameObject occupant;    
+    public Unit occupant;    
 }
 
 // 맵 전체에 대한 정보 묶음

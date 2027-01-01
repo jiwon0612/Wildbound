@@ -23,8 +23,18 @@ using UnityEngine;
  */
 public class MapManager : MonoBehaviour
 {
-    public Dictionary<(int x, int y), NodeInterface> allNode = new Dictionary<(int x, int y), NodeInterface>();
+    public static MapManager instance;
+    private void Awake()
+    {
+        if (instance != null)
+        {
+            Destroy(gameObject);
+            return;
+        }
+        instance = this;
+    }
 
+    public Dictionary<(int x, int y), NodeInterface> allNode = new Dictionary<(int x, int y), NodeInterface>();
 
     void Start()
     {
@@ -40,17 +50,34 @@ public class MapManager : MonoBehaviour
         
     }
 
-    // 오브젝트 움직이기
-    public void Moving(GameObject target, int xValue, int yValue)
+
+    // xValue, yValue가 아니라 (Direction.방향, value)을 사용하게 바꿔야함.
+    public bool Move(Unit target, int xValue, int yValue)
     {
         // 타겟이 지금 이동할 수 있는 상태인지는 타겟 스크립트에서 알아서 확인하는게 좋을 듯. (속박 상태같은 것들)
 
         // target의 위치에서 이동 방향으로 이동할 수 있는지 (목표 위치와 경로가 막혀있지 않은지 체크)
+        // 지금은 목적지만 확인하는 중. raycast마냥 경로를 하나씩 반복문으로 확인하면 간단하게 해결할 수 있을 듯.
 
-        Debug.Log("이동 가능.");
-        // 다 괜찮으면 이동시키기
+        (int x, int y) newPos = (target.currentPos.x + xValue, target.currentPos.y + yValue);   // 새로운 위치 계산
+        Debug.Log($"newPos = {newPos}");
+        if (allNode.TryGetValue(newPos, out NodeInterface nodeInterface))   // 새로운 위치가 존재하는지 (맵탈 방지)
+        {
+            Debug.Log("newPos이 존재함");
+            if (nodeInterface.occupant == null) // 새로운 위치가 비어있다면
+            {
+                // 그 자리에 target을 넣기
+                nodeInterface.occupant = target;
+                target.currentPos = newPos;
+                return true;
+            }
+        }
+        else
+        {
+            Debug.LogWarning("newPos이 존재하지 않음.");
+        }
+        return false;
     }
-
 
 
     private void MapSetting(MapInterface _mapInterface)
@@ -69,6 +96,7 @@ public class MapManager : MonoBehaviour
         // 이전 맵 데이터 청소(초기화)
         allNode.Clear();
 
+        // 좌표 기본값은 지금은 (0,0)이 아니라 (1,1)임
         // 노드에 값 채우기    // 지금은 각 노드들을 저장하는 string을 못 만들었으니 임시로 다 일반으로 채움
         for (int i = 1; i <= width; i++)
         {
