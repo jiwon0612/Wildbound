@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ffdf33c12949b1ba9aa3d524899439, type: 3}
+  m_Name: TestPlayerData
+  m_EditorClassIdentifier: Assembly-CSharp::CJW.Code.Units.UnitDataSO
+  Name: Player
+  Description: 
+  ActionPoints: 5
